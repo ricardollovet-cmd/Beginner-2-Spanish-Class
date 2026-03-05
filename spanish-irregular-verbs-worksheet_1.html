@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Español A2 — Verbos Irregulares en Presente</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #F59E0B;
+    --sun-light: #FEF3C7;
+    --sun-mid: #FDE68A;
+    --terra: #DC2626;
+    --terra-light: #FEE2E2;
+    --ink: #1C1917;
+    --ink-soft: #44403C;
+    --ink-muted: #78716C;
+    --sand: #FAFAF9;
+    --sand-warm: #F5F5F4;
+    --sand-mid: #E7E5E4;
+    --white: #FFFFFF;
+    --accent-blue: #2563EB;
+    --accent-blue-light: #DBEAFE;
+    --accent-green: #059669;
+    --accent-green-light: #D1FAE5;
+    --accent-purple: #7C3AED;
+    --accent-purple-light: #EDE9FE;
+    --accent-orange: #EA580C;
+    --accent-orange-light: #FFF7ED;
+    --accent-pink: #DB2777;
+    --accent-pink-light: #FCE7F3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  .tab-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center;
+    background: var(--white);
+    border-bottom: 2px solid var(--sun);
+    padding: 0 1.5rem;
+    height: 60px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow-x: auto;
+  }
+  .tab-nav .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem; color: var(--terra);
+    margin-right: 1.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tab-nav .logo span { color: var(--sun); }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--ink-muted);
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.25s;
+    position: relative;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tab-btn:hover { color: var(--ink); background: var(--sand-warm); }
+  .tab-btn.active {
+    color: var(--terra);
+    background: var(--sun-light);
+    font-weight: 700;
+  }
+  .tab-btn.active::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 3px; background: var(--terra); border-radius: 3px 3px 0 0;
+  }
+  .slide-counter {
+    margin-left: auto;
+    font-size: 0.82rem; color: var(--ink-muted);
+    font-weight: 500; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    display: none;
+    padding: 78px 3rem 3rem;
+    min-height: 100vh;
+    animation: fadeSlide 0.4s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SLIDES ---- */
+  .slide { display: none; animation: fadeSlide 0.35s ease; }
+  .slide.active { display: block; }
+
+  .slide-nav {
+    display: flex; gap: 0.4rem; align-items: center;
+    margin-bottom: 1.3rem; flex-wrap: wrap;
+  }
+  .slide-nav button {
+    background: var(--white); border: 1.5px solid var(--sand-mid);
+    border-radius: 8px; padding: 0.4rem 0.85rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+    color: var(--ink-soft);
+  }
+  .slide-nav button:hover { border-color: var(--sun); color: var(--ink); }
+  .slide-nav button.active-dot {
+    background: var(--sun); color: var(--white); border-color: var(--sun);
+  }
+  .slide-nav .arrow-btn {
+    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 1rem; padding: 0;
+  }
+
+  /* ---- TYPOGRAPHY ---- */
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem; color: var(--ink);
+    margin-bottom: 0.3rem; line-height: 1.15;
+  }
+  h1 .highlight { color: var(--terra); }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem; color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  h2 .hl { color: var(--terra); }
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    font-size: 1.05rem; color: var(--ink-muted);
+    margin-bottom: 1.5rem; font-weight: 400;
+  }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+    border: 1.5px solid var(--sand-mid);
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .card.sun-accent { border-left: 5px solid var(--sun); }
+  .card.terra-accent { border-left: 5px solid var(--terra); }
+  .card.blue-accent { border-left: 5px solid var(--accent-blue); }
+  .card.green-accent { border-left: 5px solid var(--accent-green); }
+  .card.purple-accent { border-left: 5px solid var(--accent-purple); }
+  .card.orange-accent { border-left: 5px solid var(--accent-orange); }
+  .card.pink-accent { border-left: 5px solid var(--accent-pink); }
+
+  /* ---- TABLES ---- */
+  .conj-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-size: 0.95rem; margin: 0.6rem 0;
+    border-radius: 10px; overflow: hidden;
+    border: 1.5px solid var(--sand-mid);
+  }
+  .conj-table th {
+    background: var(--sun-light);
+    font-weight: 700; text-align: left;
+    padding: 0.55rem 0.9rem;
+    color: var(--ink);
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .conj-table td {
+    padding: 0.45rem 0.9rem;
+    border-top: 1px solid var(--sand-mid);
+  }
+  .conj-table tr:nth-child(even) td { background: var(--sand-warm); }
+  .conj-table .irreg { color: var(--terra); font-weight: 700; }
+
+  /* ---- GRID ---- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+
+  /* ---- TAGS ---- */
+  .tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    padding: 0.18rem 0.6rem; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .tag.sun { background: var(--sun-light); color: #B45309; }
+  .tag.terra { background: var(--terra-light); color: var(--terra); }
+  .tag.blue { background: var(--accent-blue-light); color: var(--accent-blue); }
+  .tag.green { background: var(--accent-green-light); color: var(--accent-green); }
+  .tag.purple { background: var(--accent-purple-light); color: var(--accent-purple); }
+  .tag.orange { background: var(--accent-orange-light); color: var(--accent-orange); }
+  .tag.pink { background: var(--accent-pink-light); color: var(--accent-pink); }
+
+  /* ---- EXAMPLES ---- */
+  .example {
+    background: var(--sand-warm);
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.5rem 0;
+    font-size: 1rem;
+    border-left: 4px solid var(--sun);
+  }
+  .example .es { font-weight: 600; color: var(--ink); }
+  .example .en { color: var(--ink-muted); font-style: italic; font-size: 0.9rem; }
+
+  /* ---- BLANKS ---- */
+  .blank {
+    display: inline-block;
+    min-width: 110px;
+    border-bottom: 2.5px dashed var(--terra);
+    margin: 0 0.2rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--terra);
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0.1rem 0.3rem;
+  }
+  .blank.revealed {
+    border-bottom-style: solid;
+    background: var(--sun-light);
+    border-radius: 4px;
+  }
+
+  /* ---- BUTTONS ---- */
+  .reveal-btn {
+    background: var(--terra); color: var(--white);
+    border: none; border-radius: 10px;
+    padding: 0.6rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    margin-top: 0.8rem;
+  }
+  .reveal-btn:hover { background: #B91C1C; transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    text-align: center;
+    padding: 4.5rem 2rem 2.5rem;
+  }
+  .hero h1 { font-size: 3.2rem; margin-bottom: 0.4rem; }
+  .hero .subtitle { font-size: 1.3rem; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--sun);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero-topics {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .hero-topics .tag { font-size: 0.8rem; padding: 0.3rem 0.9rem; }
+
+  /* ---- RULE BOX ---- */
+  .rule-box {
+    background: linear-gradient(135deg, var(--sun-light) 0%, var(--white) 100%);
+    border: 2px solid var(--sun);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin: 0.8rem 0;
+  }
+  .rule-box h3 { color: var(--terra); margin-bottom: 0.3rem; }
+
+  /* ---- REFLEXIVE DIAGRAM ---- */
+  .reflex-diagram {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.8rem; margin: 1rem 0;
+    font-size: 1.2rem; font-weight: 600;
+  }
+  .reflex-diagram .part {
+    background: var(--white);
+    border: 2px solid var(--sand-mid);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+  }
+  .reflex-diagram .part.pronoun { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .reflex-diagram .part.reflexive { border-color: var(--terra); color: var(--terra); }
+  .reflex-diagram .part.verb { border-color: var(--accent-green); color: var(--accent-green); }
+  .reflex-diagram .arrow { color: var(--ink-muted); font-size: 1.3rem; }
+
+  /* ---- MISC ---- */
+  .note {
+    background: var(--accent-blue-light);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    color: var(--accent-blue);
+    font-weight: 500;
+    margin: 0.6rem 0;
+  }
+  .note::before { content: '💡 '; }
+
+  .divider { height: 2px; background: var(--sand-mid); margin: 1.2rem 0; border-radius: 2px; }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li {
+    padding: 0.3rem 0;
+    padding-left: 1.1rem;
+    position: relative;
+    font-size: 0.95rem;
+  }
+  ul.clean li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--sun); font-weight: 700;
+  }
+
+  /* ---- VIDEO CONTAINER ---- */
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0; overflow: hidden;
+    border-radius: 14px;
+    margin: 0.8rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .video-container iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none; border-radius: 14px;
+  }
+
+  /* ---- CONVERSATION CARD ---- */
+  .convo-card {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FFFFFF 60%);
+    border: 2px solid var(--sun);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+  }
+  .convo-card h3 { color: var(--terra); }
+
+  /* ---- SPEECH BUBBLES ---- */
+  .bubble-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin: 0.6rem 0;
+  }
+  .bubble {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.95rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    max-width: 75%;
+    position: relative;
+  }
+  .bubble.a { border: 2px solid var(--accent-blue); margin-right: auto; }
+  .bubble.b { border: 2px solid var(--accent-green); margin-left: auto; }
+  .bubble .label {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; margin-bottom: 0.2rem;
+  }
+  .bubble.a .label { color: var(--accent-blue); }
+  .bubble.b .label { color: var(--accent-green); }
+
+  /* ---- TIMER ---- */
+  .timer-bar {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--ink); color: var(--white);
+    border-radius: 12px; padding: 0.8rem 1.4rem;
+    margin: 1rem 0;
+  }
+  .timer-bar .timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.8rem; font-weight: 600;
+    min-width: 80px;
+  }
+  .timer-bar button {
+    background: var(--sun); border: none; color: var(--white);
+    border-radius: 8px; padding: 0.5rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .timer-bar button:hover { background: #D97706; }
+  .timer-bar .timer-label {
+    font-size: 0.9rem; opacity: 0.8;
+  }
+
+  /* ---- CHALLENGE BADGE ---- */
+  .challenge-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .challenge-badge {
+    background: linear-gradient(135deg, var(--terra) 0%, var(--accent-orange) 100%);
+    color: var(--white);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- SCENARIO CARD ---- */
+  .scenario {
+    background: linear-gradient(135deg, var(--accent-purple-light) 0%, var(--white) 100%);
+    border: 2px solid var(--accent-purple);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+  }
+  .scenario h3 { color: var(--accent-purple); }
+
+  /* ---- NUMBER CIRCLE ---- */
+  .num-circle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--terra); color: var(--white);
+    font-size: 0.8rem; font-weight: 700;
+    margin-right: 0.5rem; flex-shrink: 0;
+  }
+
+  @media (min-width: 1400px) {
+    .section { padding: 78px 5rem 3rem; }
+    h1 { font-size: 2.8rem; }
+  }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <div class="logo">Español <span>A2</span></div>
+  <button class="tab-btn active" onclick="showSection('intro')">Inicio</button>
+  <button class="tab-btn" onclick="showSection('part1')">1: Irregulares</button>
+  <button class="tab-btn" onclick="showSection('conv1')">Conversación 1</button>
+  <button class="tab-btn" onclick="showSection('part2')">2: Reflexivos</button>
+  <button class="tab-btn" onclick="showSection('video')">Video / Listening</button>
+  <button class="tab-btn" onclick="showSection('conv2')">Conversación 2</button>
+  <button class="tab-btn" onclick="showSection('exercises')">Ejercicios</button>
+  <button class="tab-btn" onclick="showSection('challenge')">Desafío</button>
+  <span class="slide-counter" id="slideCounter"></span>
+</nav>
+
+<!-- ===== INTRO ===== -->
+<div class="section active" id="sec-intro">
+  <div class="hero">
+    <div class="hero-badge">Beginner 2 — Clase de hoy — 2 horas</div>
+    <h1>Verbos <span class="highlight">Irregulares</span> en Presente</h1>
+    <p class="subtitle">Irregular verbs + Reflexive verbs in the present tense</p>
+    <div class="hero-topics">
+      <span class="tag terra">Stem-changing verbs</span>
+      <span class="tag blue">Irregular yo forms</span>
+      <span class="tag green">Reflexive verbs</span>
+      <span class="tag purple">Irregular + reflexive</span>
+      <span class="tag orange">Daily routines</span>
+      <span class="tag sun">Time &amp; frequency</span>
+      <span class="tag pink">Conversation &amp; listening</span>
+    </div>
+  </div>
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="card sun-accent" style="text-align:center;">
+      <h3>📋 Today's plan</h3>
+      <p style="font-size:1.05rem;line-height:1.8;margin-top:0.4rem;">
+        Grammar → Conversation → Grammar → Video → Conversation → Practice → Challenge
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PART 1: IRREGULAR VERBS ===== -->
+<div class="section" id="sec-part1">
+  <div class="slide-nav" id="nav-part1">
+    <button class="arrow-btn" onclick="prevSlide('part1')">◀</button>
+    <button class="active-dot" onclick="goSlide('part1',0)">1</button>
+    <button onclick="goSlide('part1',1)">2</button>
+    <button onclick="goSlide('part1',2)">3</button>
+    <button onclick="goSlide('part1',3)">4</button>
+    <button onclick="goSlide('part1',4)">5</button>
+    <button class="arrow-btn" onclick="nextSlide('part1')">▶</button>
+  </div>
+
+  <!-- 1-1 Intro -->
+  <div class="slide active" data-group="part1">
+    <h2>Part 1: <span class="hl">Irregular Verbs</span> in the Present Tense</h2>
+    <p class="subtitle">Why are some verbs irregular? They don't follow the regular -AR, -ER, -IR patterns.</p>
+    <div class="grid-2">
+      <div class="card sun-accent">
+        <h3>🔄 Types of Irregularity</h3>
+        <ul class="clean">
+          <li><strong>Stem-changing</strong> (e→ie, o→ue, e→i)</li>
+          <li><strong>First person irregular</strong> (yo form only)</li>
+          <li><strong>Completely irregular</strong> (ser, ir, haber…)</li>
+        </ul>
+      </div>
+      <div class="card terra-accent">
+        <h3>🎯 Key Concept</h3>
+        <p>Irregular verbs change their <strong>stem</strong> (the root), but most still use the <strong>same endings</strong> as regular verbs.</p>
+        <div class="note">The nosotros/vosotros forms usually keep the regular stem!</div>
+      </div>
+    </div>
+    <div class="rule-box" style="margin-top:1rem;">
+      <h3>🥾 The "Boot Verb" Pattern</h3>
+      <p>Stem changes happen in all forms <strong>except</strong> nosotros and vosotros — forming a boot shape.</p>
+      <div style="display:flex;gap:2rem;margin-top:0.6rem;justify-content:center;font-size:1.05rem;">
+        <div style="text-align:center;">
+          <div style="font-weight:700;color:var(--terra);">🥾 Inside the boot</div>
+          <div>yo, tú, él/ella, ellos/ellas</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:700;color:var(--accent-green);">✅ Outside the boot</div>
+          <div>nosotros, vosotros</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-2 E→IE -->
+  <div class="slide" data-group="part1">
+    <h2>Stem Change: <span class="hl">E → IE</span></h2>
+    <div class="grid-2">
+      <div class="card blue-accent">
+        <h3>QUERER <span class="tag blue">to want</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td class="irreg">qu<strong>ie</strong>ro</td></tr>
+          <tr><td>tú</td><td class="irreg">qu<strong>ie</strong>res</td></tr>
+          <tr><td>él/ella/Ud.</td><td class="irreg">qu<strong>ie</strong>re</td></tr>
+          <tr><td>nosotros</td><td>quer<strong>emos</strong></td></tr>
+          <tr><td>vosotros</td><td>quer<strong>éis</strong></td></tr>
+          <tr><td>ellos/Uds.</td><td class="irreg">qu<strong>ie</strong>ren</td></tr>
+        </table>
+      </div>
+      <div class="card terra-accent">
+        <h3>PREFERIR <span class="tag terra">to prefer</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td class="irreg">pref<strong>ie</strong>ro</td></tr>
+          <tr><td>tú</td><td class="irreg">pref<strong>ie</strong>res</td></tr>
+          <tr><td>él/ella/Ud.</td><td class="irreg">pref<strong>ie</strong>re</td></tr>
+          <tr><td>nosotros</td><td>prefer<strong>imos</strong></td></tr>
+          <tr><td>vosotros</td><td>prefer<strong>ís</strong></td></tr>
+          <tr><td>ellos/Uds.</td><td class="irreg">pref<strong>ie</strong>ren</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card sun-accent" style="margin-top:0.8rem;">
+      <h3>More E→IE verbs</h3>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:1rem;">
+        <span><strong>pensar</strong> (to think)</span>
+        <span><strong>empezar</strong> (to begin)</span>
+        <span><strong>entender</strong> (to understand)</span>
+        <span><strong>perder</strong> (to lose)</span>
+        <span><strong>sentir</strong> (to feel)</span>
+        <span><strong>tener</strong>* (to have)</span>
+        <span><strong>venir</strong>* (to come)</span>
+      </div>
+      <div class="note">*Tener and venir also have an irregular "yo" form: tengo, vengo</div>
+    </div>
+  </div>
+
+  <!-- 1-3 O→UE -->
+  <div class="slide" data-group="part1">
+    <h2>Stem Change: <span class="hl">O → UE</span></h2>
+    <div class="grid-2">
+      <div class="card green-accent">
+        <h3>PODER <span class="tag green">to be able to</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td class="irreg">p<strong>ue</strong>do</td></tr>
+          <tr><td>tú</td><td class="irreg">p<strong>ue</strong>des</td></tr>
+          <tr><td>él/ella/Ud.</td><td class="irreg">p<strong>ue</strong>de</td></tr>
+          <tr><td>nosotros</td><td>pod<strong>emos</strong></td></tr>
+          <tr><td>vosotros</td><td>pod<strong>éis</strong></td></tr>
+          <tr><td>ellos/Uds.</td><td class="irreg">p<strong>ue</strong>den</td></tr>
+        </table>
+      </div>
+      <div class="card purple-accent">
+        <h3>DORMIR <span class="tag purple">to sleep</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td class="irreg">d<strong>ue</strong>rmo</td></tr>
+          <tr><td>tú</td><td class="irreg">d<strong>ue</strong>rmes</td></tr>
+          <tr><td>él/ella/Ud.</td><td class="irreg">d<strong>ue</strong>rme</td></tr>
+          <tr><td>nosotros</td><td>dorm<strong>imos</strong></td></tr>
+          <tr><td>vosotros</td><td>dorm<strong>ís</strong></td></tr>
+          <tr><td>ellos/Uds.</td><td class="irreg">d<strong>ue</strong>rmen</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card sun-accent" style="margin-top:0.8rem;">
+      <h3>More O→UE verbs</h3>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:1rem;">
+        <span><strong>volver</strong> (to return)</span>
+        <span><strong>contar</strong> (to count/tell)</span>
+        <span><strong>encontrar</strong> (to find)</span>
+        <span><strong>recordar</strong> (to remember)</span>
+        <span><strong>costar</strong> (to cost)</span>
+        <span><strong>almorzar</strong> (to have lunch)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-4 E→I + Irregular YO -->
+  <div class="slide" data-group="part1">
+    <h2>E → I &amp; Irregular <span class="hl">YO</span> Forms</h2>
+    <div class="grid-2">
+      <div class="card blue-accent">
+        <h3>E → I: PEDIR <span class="tag blue">to ask for</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td class="irreg">p<strong>i</strong>do</td></tr>
+          <tr><td>tú</td><td class="irreg">p<strong>i</strong>des</td></tr>
+          <tr><td>él/ella/Ud.</td><td class="irreg">p<strong>i</strong>de</td></tr>
+          <tr><td>nosotros</td><td>ped<strong>imos</strong></td></tr>
+          <tr><td>vosotros</td><td>ped<strong>ís</strong></td></tr>
+          <tr><td>ellos/Uds.</td><td class="irreg">p<strong>i</strong>den</td></tr>
+        </table>
+        <p style="margin-top:0.4rem;font-size:0.9rem;">Also: <strong>repetir, seguir, servir, vestir</strong></p>
+      </div>
+      <div class="card terra-accent">
+        <h3>🔴 Irregular YO forms</h3>
+        <table class="conj-table">
+          <tr><th>Verb</th><th>Yo form</th><th>Rest…</th></tr>
+          <tr><td>hacer</td><td class="irreg">hago</td><td>regular</td></tr>
+          <tr><td>poner</td><td class="irreg">pongo</td><td>regular</td></tr>
+          <tr><td>salir</td><td class="irreg">salgo</td><td>regular</td></tr>
+          <tr><td>traer</td><td class="irreg">traigo</td><td>regular</td></tr>
+          <tr><td>saber</td><td class="irreg">sé</td><td>regular</td></tr>
+          <tr><td>conocer</td><td class="irreg">conozco</td><td>regular</td></tr>
+          <tr><td>dar</td><td class="irreg">doy</td><td>regular</td></tr>
+          <tr><td>ver</td><td class="irreg">veo</td><td>regular</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-5 Completely Irregular -->
+  <div class="slide" data-group="part1">
+    <h2>Completely <span class="hl">Irregular</span> Verbs</h2>
+    <p class="subtitle">Memorize these — they don't follow patterns!</p>
+    <div class="grid-3">
+      <div class="card terra-accent">
+        <h3>SER <span class="tag terra">to be</span></h3>
+        <table class="conj-table">
+          <tr><td>yo</td><td class="irreg">soy</td></tr>
+          <tr><td>tú</td><td class="irreg">eres</td></tr>
+          <tr><td>él/ella</td><td class="irreg">es</td></tr>
+          <tr><td>nosotros</td><td class="irreg">somos</td></tr>
+          <tr><td>vosotros</td><td class="irreg">sois</td></tr>
+          <tr><td>ellos</td><td class="irreg">son</td></tr>
+        </table>
+      </div>
+      <div class="card blue-accent">
+        <h3>IR <span class="tag blue">to go</span></h3>
+        <table class="conj-table">
+          <tr><td>yo</td><td class="irreg">voy</td></tr>
+          <tr><td>tú</td><td class="irreg">vas</td></tr>
+          <tr><td>él/ella</td><td class="irreg">va</td></tr>
+          <tr><td>nosotros</td><td class="irreg">vamos</td></tr>
+          <tr><td>vosotros</td><td class="irreg">vais</td></tr>
+          <tr><td>ellos</td><td class="irreg">van</td></tr>
+        </table>
+      </div>
+      <div class="card green-accent">
+        <h3>TENER <span class="tag green">to have</span></h3>
+        <table class="conj-table">
+          <tr><td>yo</td><td class="irreg">tengo</td></tr>
+          <tr><td>tú</td><td class="irreg">tienes</td></tr>
+          <tr><td>él/ella</td><td class="irreg">tiene</td></tr>
+          <tr><td>nosotros</td><td>tenemos</td></tr>
+          <tr><td>vosotros</td><td>tenéis</td></tr>
+          <tr><td>ellos</td><td class="irreg">tienen</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="rule-box" style="margin-top:0.8rem;">
+      <h3>⚡ TENER QUE + infinitive = to have to</h3>
+      <div class="example">
+        <span class="es">Yo <strong>tengo que</strong> estudiar para el examen.</span>
+        <span class="en">— I have to study for the exam.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONVERSATION 1 ===== -->
+<div class="section" id="sec-conv1">
+  <div class="slide-nav" id="nav-conv1">
+    <button class="arrow-btn" onclick="prevSlide('conv1')">◀</button>
+    <button class="active-dot" onclick="goSlide('conv1',0)">1</button>
+    <button onclick="goSlide('conv1',1)">2</button>
+    <button onclick="goSlide('conv1',2)">3</button>
+    <button class="arrow-btn" onclick="nextSlide('conv1')">▶</button>
+  </div>
+
+  <!-- Conv1-1: Speed Interview -->
+  <div class="slide active" data-group="conv1">
+    <h2>🗣️ Actividad: <span class="hl">Speed Interview</span></h2>
+    <p class="subtitle">Stand up! You have 2 minutes with each partner. Ask and answer, then switch!</p>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer1">2:00</div>
+      <button onclick="startTimer('timer1', 120)">▶ Start</button>
+      <button onclick="resetTimer('timer1', 120)">↺ Reset</button>
+      <div class="timer-label">Time per partner</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="convo-card">
+        <h3>💬 Questions to ask your partner</h3>
+        <div class="example"><span class="es">1. ¿Qué <strong>quieres</strong> hacer este fin de semana?</span></div>
+        <div class="example"><span class="es">2. ¿<strong>Puedes</strong> cocinar? ¿Qué plato?</span></div>
+        <div class="example"><span class="es">3. ¿A dónde <strong>vas</strong> normalmente los viernes?</span></div>
+        <div class="example"><span class="es">4. ¿Qué <strong>prefieres</strong>: el cine o la televisión?</span></div>
+        <div class="example"><span class="es">5. ¿<strong>Tienes</strong> que trabajar mañana?</span></div>
+        <div class="example"><span class="es">6. ¿<strong>Conoces</strong> un buen restaurante aquí?</span></div>
+      </div>
+      <div class="card green-accent">
+        <h3>🛠️ Answer starters to help you</h3>
+        <div class="example"><span class="es"><strong>Quiero</strong> ir a / ver / comer…</span></div>
+        <div class="example"><span class="es">Sí, <strong>puedo</strong> cocinar… / No, no <strong>puedo</strong>…</span></div>
+        <div class="example"><span class="es">Normalmente <strong>voy</strong> a…</span></div>
+        <div class="example"><span class="es"><strong>Prefiero</strong>… porque…</span></div>
+        <div class="example"><span class="es">Sí, <strong>tengo que</strong>… / No, no <strong>tengo que</strong>…</span></div>
+        <div class="example"><span class="es">Sí, <strong>conozco</strong>… / No, no <strong>conozco</strong>…</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conv1-2: Find Someone Who -->
+  <div class="slide" data-group="conv1">
+    <h2>🔍 Actividad: <span class="hl">¿Quién en la clase…?</span></h2>
+    <p class="subtitle">Walk around the room. Find a different person for each question. Write their name!</p>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer2">5:00</div>
+      <button onclick="startTimer('timer2', 300)">▶ Start</button>
+      <button onclick="resetTimer('timer2', 300)">↺ Reset</button>
+      <div class="timer-label">Find someone who…</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card blue-accent">
+        <p style="font-size:1.05rem;line-height:2;">
+          <span class="num-circle">1</span> …<strong>puede</strong> hablar tres idiomas? ________<br>
+          <span class="num-circle">2</span> …<strong>quiere</strong> viajar a Japón? ________<br>
+          <span class="num-circle">3</span> …<strong>prefiere</strong> el té al café? ________<br>
+          <span class="num-circle">4</span> …<strong>tiene</strong> un gato? ________<br>
+          <span class="num-circle">5</span> …<strong>hace</strong> ejercicio todos los días? ________
+        </p>
+      </div>
+      <div class="card purple-accent">
+        <p style="font-size:1.05rem;line-height:2;">
+          <span class="num-circle">6</span> …<strong>sabe</strong> cocinar paella? ________<br>
+          <span class="num-circle">7</span> …<strong>va</strong> al gimnasio? ________<br>
+          <span class="num-circle">8</span> …<strong>conoce</strong> otro país? ________<br>
+          <span class="num-circle">9</span> …<strong>duerme</strong> menos de 6 horas? ________<br>
+          <span class="num-circle">10</span> …<strong>sale</strong> los jueves por la noche? ________
+        </p>
+      </div>
+    </div>
+    <div class="note">When you find someone, ask the full question: "¿<strong>Puedes</strong> hablar tres idiomas?" and they answer "Sí, <strong>puedo</strong>…" or "No, no <strong>puedo</strong>…"</div>
+  </div>
+
+  <!-- Conv1-3: Report back -->
+  <div class="slide" data-group="conv1">
+    <h2>📢 <span class="hl">Report Back</span> to the Class</h2>
+    <p class="subtitle">Share what you found! Use the third person.</p>
+
+    <div class="card sun-accent" style="max-width:800px;">
+      <h3>🎤 Model sentences:</h3>
+      <div class="example">
+        <span class="es">"<strong>María puede</strong> hablar tres idiomas: español, inglés y francés."</span>
+      </div>
+      <div class="example">
+        <span class="es">"<strong>Carlos quiere</strong> viajar a Japón porque le gusta mucho el anime."</span>
+      </div>
+      <div class="example">
+        <span class="es">"<strong>Nadie sabe</strong> cocinar paella en la clase."</span>
+      </div>
+      <div class="example">
+        <span class="es">"<strong>Pedro y Ana van</strong> al gimnasio. Pedro <strong>va</strong> los lunes y Ana <strong>va</strong> los miércoles."</span>
+      </div>
+    </div>
+    <div class="note">Pay attention to the third person conjugation! yo <strong>puedo</strong> → él/ella <strong>puede</strong></div>
+  </div>
+</div>
+
+<!-- ===== PART 2: REFLEXIVE VERBS ===== -->
+<div class="section" id="sec-part2">
+  <div class="slide-nav" id="nav-part2">
+    <button class="arrow-btn" onclick="prevSlide('part2')">◀</button>
+    <button class="active-dot" onclick="goSlide('part2',0)">1</button>
+    <button onclick="goSlide('part2',1)">2</button>
+    <button onclick="goSlide('part2',2)">3</button>
+    <button onclick="goSlide('part2',3)">4</button>
+    <button onclick="goSlide('part2',4)">5</button>
+    <button class="arrow-btn" onclick="nextSlide('part2')">▶</button>
+  </div>
+
+  <!-- 2-1 What are reflexives -->
+  <div class="slide active" data-group="part2">
+    <h2>Part 2: <span class="hl">Reflexive Verbs</span></h2>
+    <p class="subtitle">When the subject and the object are the same person.</p>
+    <div class="grid-2">
+      <div class="card sun-accent">
+        <h3>What makes a verb reflexive?</h3>
+        <p>The action reflects back to the subject. Recognize them by <strong>-se</strong> in the infinitive.</p>
+        <div class="example"><span class="es">lavar → <strong>lavarse</strong></span> <span class="en">— to wash → to wash oneself</span></div>
+        <div class="example"><span class="es">despertar → <strong>despertarse</strong></span> <span class="en">— to wake → to wake up</span></div>
+      </div>
+      <div class="card terra-accent">
+        <h3>Reflexive Pronouns</h3>
+        <table class="conj-table">
+          <tr><th>Subject</th><th>Reflexive</th></tr>
+          <tr><td>yo</td><td class="irreg">me</td></tr>
+          <tr><td>tú</td><td class="irreg">te</td></tr>
+          <tr><td>él/ella/Ud.</td><td class="irreg">se</td></tr>
+          <tr><td>nosotros</td><td class="irreg">nos</td></tr>
+          <tr><td>vosotros</td><td class="irreg">os</td></tr>
+          <tr><td>ellos/Uds.</td><td class="irreg">se</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="reflex-diagram">
+      <div class="part pronoun">Subject</div>
+      <div class="arrow">+</div>
+      <div class="part reflexive">Reflexive pronoun</div>
+      <div class="arrow">+</div>
+      <div class="part verb">Conjugated verb</div>
+    </div>
+    <div style="text-align:center;font-size:1.1rem;">
+      <strong style="color:var(--accent-blue);">Yo</strong> +
+      <strong style="color:var(--terra);">me</strong> +
+      <strong style="color:var(--accent-green);">levanto</strong>
+      <span style="color:var(--ink-muted);margin-left:0.5rem;">= I get (myself) up</span>
+    </div>
+  </div>
+
+  <!-- 2-2 Conjugating -->
+  <div class="slide" data-group="part2">
+    <h2>Conjugating <span class="hl">Reflexive Verbs</span></h2>
+    <div class="grid-2">
+      <div class="card blue-accent">
+        <h3>LEVANTARSE <span class="tag blue">to get up</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td><span class="irreg">me</span> levanto</td></tr>
+          <tr><td>tú</td><td><span class="irreg">te</span> levantas</td></tr>
+          <tr><td>él/ella</td><td><span class="irreg">se</span> levanta</td></tr>
+          <tr><td>nosotros</td><td><span class="irreg">nos</span> levantamos</td></tr>
+          <tr><td>vosotros</td><td><span class="irreg">os</span> levantáis</td></tr>
+          <tr><td>ellos</td><td><span class="irreg">se</span> levantan</td></tr>
+        </table>
+      </div>
+      <div class="card green-accent">
+        <h3>DUCHARSE <span class="tag green">to shower</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td><span class="irreg">me</span> ducho</td></tr>
+          <tr><td>tú</td><td><span class="irreg">te</span> duchas</td></tr>
+          <tr><td>él/ella</td><td><span class="irreg">se</span> ducha</td></tr>
+          <tr><td>nosotros</td><td><span class="irreg">nos</span> duchamos</td></tr>
+          <tr><td>vosotros</td><td><span class="irreg">os</span> ducháis</td></tr>
+          <tr><td>ellos</td><td><span class="irreg">se</span> duchan</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="note">The reflexive pronoun goes <strong>before</strong> the conjugated verb. With infinitives it can attach: "Voy a duchar<strong>me</strong>".</div>
+  </div>
+
+  <!-- 2-3 Irregular + Reflexive -->
+  <div class="slide" data-group="part2">
+    <h2>Irregular <span class="hl">+ Reflexive</span> = Double Challenge</h2>
+    <div class="grid-2">
+      <div class="card terra-accent">
+        <h3>DESPERTARSE <span class="tag terra">e→ie</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td><span class="irreg">me</span> despi<strong>e</strong>rto</td></tr>
+          <tr><td>tú</td><td><span class="irreg">te</span> despi<strong>e</strong>rtas</td></tr>
+          <tr><td>él/ella</td><td><span class="irreg">se</span> despi<strong>e</strong>rta</td></tr>
+          <tr><td>nosotros</td><td><span class="irreg">nos</span> despertamos</td></tr>
+          <tr><td>vosotros</td><td><span class="irreg">os</span> despertáis</td></tr>
+          <tr><td>ellos</td><td><span class="irreg">se</span> despi<strong>e</strong>rtan</td></tr>
+        </table>
+      </div>
+      <div class="card purple-accent">
+        <h3>VESTIRSE <span class="tag purple">e→i</span></h3>
+        <table class="conj-table">
+          <tr><th>Pronoun</th><th>Conjugation</th></tr>
+          <tr><td>yo</td><td><span class="irreg">me</span> v<strong>i</strong>sto</td></tr>
+          <tr><td>tú</td><td><span class="irreg">te</span> v<strong>i</strong>stes</td></tr>
+          <tr><td>él/ella</td><td><span class="irreg">se</span> v<strong>i</strong>ste</td></tr>
+          <tr><td>nosotros</td><td><span class="irreg">nos</span> vestimos</td></tr>
+          <tr><td>vosotros</td><td><span class="irreg">os</span> vestís</td></tr>
+          <tr><td>ellos</td><td><span class="irreg">se</span> v<strong>i</strong>sten</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card sun-accent" style="margin-top:0.8rem;">
+      <h3>More irregular reflexives</h3>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:1rem;">
+        <span><strong>acostarse</strong> (o→ue) — to go to bed</span>
+        <span><strong>sentirse</strong> (e→ie) — to feel</span>
+        <span><strong>dormirse</strong> (o→ue) — to fall asleep</span>
+        <span><strong>divertirse</strong> (e→ie) — to have fun</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-4 Daily Routine Vocab -->
+  <div class="slide" data-group="part2">
+    <h2>La rutina diaria — <span class="hl">Daily Routine</span></h2>
+    <div class="grid-4">
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">⏰</div>
+        <div style="font-weight:700;font-size:0.95rem;">despertarse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to wake up</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">🛏️</div>
+        <div style="font-weight:700;font-size:0.95rem;">levantarse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to get up</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">🚿</div>
+        <div style="font-weight:700;font-size:0.95rem;">ducharse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to shower</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">👕</div>
+        <div style="font-weight:700;font-size:0.95rem;">vestirse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to get dressed</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">🪥</div>
+        <div style="font-weight:700;font-size:0.95rem;">lavarse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to wash up</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">💄</div>
+        <div style="font-weight:700;font-size:0.95rem;">maquillarse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to put on makeup</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">😴</div>
+        <div style="font-weight:700;font-size:0.95rem;">acostarse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to go to bed</div>
+      </div>
+      <div class="card" style="text-align:center;padding:0.9rem;">
+        <div style="font-size:1.8rem;">💤</div>
+        <div style="font-weight:700;font-size:0.95rem;">dormirse</div>
+        <div style="color:var(--ink-muted);font-size:0.82rem;">to fall asleep</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-5 Time + Frequency -->
+  <div class="slide" data-group="part2">
+    <h2>La hora y horarios — <span class="hl">Time &amp; Schedules</span></h2>
+    <div class="grid-2">
+      <div class="card sun-accent">
+        <h3>🕐 Telling the time</h3>
+        <div class="example"><span class="es">¿Qué hora es?</span></div>
+        <div class="example"><span class="es">Es la una. / Son las dos.</span></div>
+        <div class="example"><span class="es">Son las tres y media.</span> <span class="en">— 3:30</span></div>
+        <div class="example"><span class="es">Son las cinco menos cuarto.</span> <span class="en">— 4:45</span></div>
+      </div>
+      <div class="card blue-accent">
+        <h3>📅 Expressing frequency</h3>
+        <div class="example"><span class="es"><strong>Siempre</strong> me levanto a las 7.</span></div>
+        <div class="example"><span class="es"><strong>Normalmente</strong> me ducho por la mañana.</span></div>
+        <div class="example"><span class="es"><strong>A veces</strong> me acuesto tarde.</span></div>
+        <div class="example"><span class="es"><strong>Nunca</strong> me maquillo los domingos.</span></div>
+      </div>
+    </div>
+    <div class="rule-box">
+      <h3>🔗 Combining it all</h3>
+      <div class="example">
+        <span class="es"><strong>Normalmente</strong> me despierto a las siete, <strong>luego</strong> me ducho y me visto.</span>
+      </div>
+      <div class="example">
+        <span class="es">Los fines de semana <strong>siempre</strong> me acuesto a las doce de la noche.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VIDEO / LISTENING ===== -->
+<div class="section" id="sec-video">
+  <div class="slide-nav" id="nav-video">
+    <button class="arrow-btn" onclick="prevSlide('video')">◀</button>
+    <button class="active-dot" onclick="goSlide('video',0)">1</button>
+    <button onclick="goSlide('video',1)">2</button>
+    <button onclick="goSlide('video',2)">3</button>
+    <button class="arrow-btn" onclick="nextSlide('video')">▶</button>
+  </div>
+
+  <!-- Video 1: Pre-viewing -->
+  <div class="slide active" data-group="video">
+    <h2>🎬 Video Activity: <span class="hl">Mi rutina diaria</span></h2>
+    <p class="subtitle">Before watching: predict what you'll hear!</p>
+
+    <div class="grid-2">
+      <div class="card orange-accent">
+        <h3>📝 Pre-viewing: Discuss with a partner</h3>
+        <div class="example"><span class="es">¿A qué hora <strong>crees</strong> que la persona <strong>se despierta</strong>?</span></div>
+        <div class="example"><span class="es">¿Qué verbos reflexivos <strong>piensas</strong> que vas a escuchar?</span></div>
+        <div class="example"><span class="es">¿Su rutina es similar o diferente a tu rutina?</span></div>
+      </div>
+      <div class="card green-accent">
+        <h3>👂 Vocabulary to listen for</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.3rem;">
+          <span class="tag sun">despertarse</span>
+          <span class="tag terra">levantarse</span>
+          <span class="tag blue">ducharse</span>
+          <span class="tag green">vestirse</span>
+          <span class="tag purple">lavarse</span>
+          <span class="tag orange">acostarse</span>
+          <span class="tag pink">peinarse</span>
+          <span class="tag sun">maquillarse</span>
+        </div>
+        <div class="note" style="margin-top:0.8rem;">Raise your hand every time you hear a reflexive verb!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video 2: Watch -->
+  <div class="slide" data-group="video">
+    <h2>🎬 Watch: <span class="hl">La rutina de Pamela</span></h2>
+    <p class="subtitle">Watch the video. What reflexive verbs do you hear? What times?</p>
+
+    <!-- Video Link Card -->
+    <div style="border-radius:16px;overflow:hidden;margin:0.8rem 0;background:linear-gradient(135deg,#1C1917 0%,#292524 100%);padding:2.5rem;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:0.8rem;">▶️</div>
+      <div style="font-size:1.3rem;font-weight:700;color:#FFF;margin-bottom:0.5rem;">Open the video on the TV</div>
+      <p style="color:#A8A29E;font-size:0.95rem;margin-bottom:1.2rem;">Teacher: open this link in a new tab on the classroom TV</p>
+      <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://www.youtube.com/watch?v=xyHPnLerxYA" target="_blank" rel="noopener"
+          style="display:inline-block;background:#DC2626;color:#FFF;text-decoration:none;padding:0.7rem 1.8rem;border-radius:10px;font-weight:700;font-size:1rem;font-family:'DM Sans',sans-serif;">
+          🎥 Video 1: Mi rutina diaria (Español con Juan)
+        </a>
+        <a href="https://www.youtube.com/watch?v=RGzpVhE8RDw" target="_blank" rel="noopener"
+          style="display:inline-block;background:#F59E0B;color:#FFF;text-decoration:none;padding:0.7rem 1.8rem;border-radius:10px;font-weight:700;font-size:1rem;font-family:'DM Sans',sans-serif;">
+          🎥 Video 2: Daily Routine (SpanishPod101)
+        </a>
+      </div>
+      <p style="color:#78716C;font-size:0.82rem;margin-top:1rem;">Search YouTube for: <strong>"mi rutina diaria español"</strong> if these links don't work</p>
+    </div>
+
+    <div class="card terra-accent" style="margin-top:1rem;">
+      <h3>✍️ While watching — fill in what you hear:</h3>
+      <div style="font-size:1.05rem;line-height:2;">
+        <p>1. The person <span class="blank" data-answer="se despierta" onclick="reveal(this)">___</span> a las ___.</p>
+        <p>2. Después, <span class="blank" data-answer="se ducha" onclick="reveal(this)">___</span>.</p>
+        <p>3. Luego <span class="blank" data-answer="se viste" onclick="reveal(this)">___</span> y desayuna.</p>
+        <p>4. Por la noche, <span class="blank" data-answer="se acuesta" onclick="reveal(this)">___</span> a las ___.</p>
+      </div>
+    </div>
+
+    <div class="note">Tip: Watch the video twice — first time just listen, second time fill in the blanks!</div>
+  </div>
+
+  <!-- Video 3: Post-viewing + Teacher Listening Activity -->
+  <div class="slide" data-group="video">
+    <h2>💬 Post-Video: <span class="hl">Discussion</span> + Listening</h2>
+
+    <div class="grid-2">
+      <div class="convo-card">
+        <h3>🗣️ Discuss in pairs:</h3>
+        <div class="example"><span class="es">1. ¿A qué hora <strong>se despierta</strong> la persona del video? ¿Y tú?</span></div>
+        <div class="example"><span class="es">2. ¿Qué actividades son similares a tu rutina?</span></div>
+        <div class="example"><span class="es">3. ¿Qué actividades son diferentes?</span></div>
+        <div class="example"><span class="es">4. ¿Quién tiene una rutina más ocupada?</span></div>
+      </div>
+      <div class="card blue-accent">
+        <h3>📣 Useful comparisons</h3>
+        <div class="example"><span class="es">Ella <strong>se despierta</strong> a las 7, pero yo <strong>me despierto</strong> a las 8.</span></div>
+        <div class="example"><span class="es">Yo <strong>también</strong> me ducho por la mañana.</span></div>
+        <div class="example"><span class="es">Yo <strong>nunca</strong> me maquillo. Ella <strong>tampoco</strong>.</span></div>
+        <div class="note">Use <strong>también</strong> (also) and <strong>tampoco</strong> (neither)!</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card orange-accent">
+      <h3>🎧 Backup Listening: Teacher reads aloud</h3>
+      <p style="font-size:0.9rem;color:var(--ink-muted);margin-bottom:0.6rem;">If the video doesn't work, read this text aloud (twice). Students listen and answer the questions below.</p>
+      <div class="example" style="border-left-color:var(--accent-orange);font-size:1rem;line-height:1.8;">
+        <span class="es"><em>"Me llamo Lucía. Normalmente <strong>me despierto</strong> a las seis y media. Primero, <strong>me levanto</strong> y <strong>me ducho</strong>. Después, <strong>me visto</strong> y desayuno café con tostadas. <strong>Salgo</strong> de casa a las ocho menos cuarto. <strong>Vuelvo</strong> a casa a las cinco de la tarde. A veces <strong>hago</strong> ejercicio por la tarde. <strong>Ceno</strong> a las nueve. Normalmente <strong>me acuesto</strong> a las once, pero los viernes <strong>me acuesto</strong> más tarde porque <strong>salgo</strong> con mis amigos. Nunca <strong>puedo dormirme</strong> antes de las doce."</em></span>
+      </div>
+      <div style="margin-top:0.6rem;font-size:0.95rem;line-height:1.9;" id="exListen">
+        <p>1. ¿A qué hora se despierta Lucía? <span class="blank" data-answer="A las seis y media" onclick="reveal(this)">___</span></p>
+        <p>2. ¿Qué desayuna? <span class="blank" data-answer="Café con tostadas" onclick="reveal(this)">___</span></p>
+        <p>3. ¿A qué hora sale de casa? <span class="blank" data-answer="A las ocho menos cuarto (7:45)" onclick="reveal(this)">___</span></p>
+        <p>4. ¿Qué hace a veces por la tarde? <span class="blank" data-answer="Hace ejercicio" onclick="reveal(this)">___</span></p>
+        <p>5. ¿A qué hora se acuesta normalmente? <span class="blank" data-answer="A las once" onclick="reveal(this)">___</span></p>
+        <p>6. ¿Qué hace los viernes? <span class="blank" data-answer="Sale con sus amigos / se acuesta más tarde" onclick="reveal(this)">___</span></p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('exListen')">Show All Answers</button>
+    </div>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer3">4:00</div>
+      <button onclick="startTimer('timer3', 240)">▶ Start</button>
+      <button onclick="resetTimer('timer3', 240)">↺ Reset</button>
+      <div class="timer-label">Discussion time</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONVERSATION 2 ===== -->
+<div class="section" id="sec-conv2">
+  <div class="slide-nav" id="nav-conv2">
+    <button class="arrow-btn" onclick="prevSlide('conv2')">◀</button>
+    <button class="active-dot" onclick="goSlide('conv2',0)">1</button>
+    <button onclick="goSlide('conv2',1)">2</button>
+    <button onclick="goSlide('conv2',2)">3</button>
+    <button class="arrow-btn" onclick="nextSlide('conv2')">▶</button>
+  </div>
+
+  <!-- Conv2-1: Role Play -->
+  <div class="slide active" data-group="conv2">
+    <h2>🎭 Role Play: <span class="hl">El/La compañero/a de piso ideal</span></h2>
+    <p class="subtitle">The ideal flatmate! Interview each other to see if you're compatible.</p>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer4">5:00</div>
+      <button onclick="startTimer('timer4', 300)">▶ Start</button>
+      <button onclick="resetTimer('timer4', 300)">↺ Reset</button>
+      <div class="timer-label">Interview time</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="scenario">
+        <h3>🏠 Scenario</h3>
+        <p style="font-size:1rem;line-height:1.6;">You're looking for a flatmate. Interview each other about your routines and habits to see if you'd be a good match.</p>
+      </div>
+      <div class="card sun-accent">
+        <h3>❓ Questions to ask</h3>
+        <div style="font-size:0.95rem;line-height:1.9;">
+          <p>¿A qué hora <strong>te levantas</strong>?</p>
+          <p>¿<strong>Te duchas</strong> por la mañana o por la noche?</p>
+          <p>¿A qué hora <strong>te acuestas</strong>?</p>
+          <p>¿<strong>Puedes</strong> dormir con ruido?</p>
+          <p>¿<strong>Haces</strong> la comida en casa o comes fuera?</p>
+          <p>¿<strong>Sales</strong> mucho los fines de semana?</p>
+          <p>¿<strong>Tienes</strong> mascotas?</p>
+        </div>
+      </div>
+    </div>
+    <div class="note">After the interview, tell the class: "Somos compatibles porque…" or "No somos compatibles porque…"</div>
+  </div>
+
+  <!-- Conv2-2: A Day in the Life of… -->
+  <div class="slide" data-group="conv2">
+    <h2>🌟 <span class="hl">Un día en la vida de…</span></h2>
+    <p class="subtitle">Invent a daily routine for a famous person or fictional character. Present it to the class!</p>
+
+    <div class="grid-2">
+      <div class="card pink-accent">
+        <h3>🎬 Choose a character:</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.4rem;">
+          <span class="tag pink">Un superhéroe</span>
+          <span class="tag purple">Un futbolista</span>
+          <span class="tag orange">Un vampiro</span>
+          <span class="tag blue">Un rey/una reina</span>
+          <span class="tag green">Un astronauta</span>
+          <span class="tag terra">Un bebé</span>
+          <span class="tag sun">Un chef famoso</span>
+        </div>
+      </div>
+      <div class="card green-accent">
+        <h3>📝 Include in your presentation:</h3>
+        <ul class="clean">
+          <li>At least <strong>5 reflexive verbs</strong></li>
+          <li>At least <strong>2 irregular verbs</strong></li>
+          <li>Specific <strong>times</strong></li>
+          <li><strong>Frequency</strong> words</li>
+          <li>Something <strong>funny or surprising</strong>!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer5">6:00</div>
+      <button onclick="startTimer('timer5', 360)">▶ Start</button>
+      <button onclick="resetTimer('timer5', 360)">↺ Reset</button>
+      <div class="timer-label">Preparation time</div>
+    </div>
+
+    <div class="card sun-accent" style="margin-top:0.5rem;">
+      <h3>✨ Example:</h3>
+      <div class="example" style="font-size:1rem;line-height:1.7;">
+        <span class="es"><em>"El vampiro <strong>se despierta</strong> a las diez de la noche. Primero, <strong>se viste</strong> con su capa negra. <strong>Nunca se mira</strong> en el espejo porque no <strong>puede</strong> ver su reflejo. <strong>Sale</strong> de su castillo a las once y <strong>vuelve</strong> a las cinco de la mañana. <strong>Se acuesta</strong> en su ataúd y <strong>se duerme</strong> inmediatamente."</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conv2-3: Debate -->
+  <div class="slide" data-group="conv2">
+    <h2>⚡ Debate: <span class="hl">¿Persona de la mañana o de la noche?</span></h2>
+    <p class="subtitle">Are you a morning person or a night owl? Defend your position!</p>
+
+    <div class="grid-2">
+      <div class="card" style="border-left: 5px solid #F59E0B; background: linear-gradient(135deg, #FEF3C7 0%, #FFF 100%);">
+        <h3 style="color:#B45309;">☀️ Team Mañana</h3>
+        <p style="font-size:0.95rem;line-height:1.7;">
+          "Yo <strong>me levanto</strong> temprano porque…"<br>
+          "Por la mañana yo <strong>puedo</strong>…"<br>
+          "Yo <strong>prefiero</strong> la mañana porque…"<br>
+          "Las personas que <strong>se levantan</strong> temprano <strong>son</strong>…"<br>
+          "Yo <strong>tengo</strong> más energía cuando…"
+        </p>
+      </div>
+      <div class="card" style="border-left: 5px solid var(--accent-purple); background: linear-gradient(135deg, var(--accent-purple-light) 0%, #FFF 100%);">
+        <h3 style="color:var(--accent-purple);">🌙 Team Noche</h3>
+        <p style="font-size:0.95rem;line-height:1.7;">
+          "Yo <strong>me acuesto</strong> tarde porque…"<br>
+          "Por la noche yo <strong>puedo</strong>…"<br>
+          "Yo <strong>prefiero</strong> la noche porque…"<br>
+          "Las personas que <strong>se duermen</strong> tarde <strong>son</strong>…"<br>
+          "Yo <strong>hago</strong> mi mejor trabajo cuando…"
+        </p>
+      </div>
+    </div>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer6">3:00</div>
+      <button onclick="startTimer('timer6', 180)">▶ Start</button>
+      <button onclick="resetTimer('timer6', 180)">↺ Reset</button>
+      <div class="timer-label">Debate time</div>
+    </div>
+
+    <div class="rule-box">
+      <h3>🛠️ Useful debate phrases</h3>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.95rem;">
+        <span><strong>Yo creo que…</strong> (I think that…)</span>
+        <span><strong>No estoy de acuerdo</strong> (I disagree)</span>
+        <span><strong>Es verdad, pero…</strong> (It's true, but…)</span>
+        <span><strong>También</strong> (Also)</span>
+        <span><strong>Por ejemplo…</strong> (For example…)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXERCISES ===== -->
+<div class="section" id="sec-exercises">
+  <div class="slide-nav" id="nav-exercises">
+    <button class="arrow-btn" onclick="prevSlide('exercises')">◀</button>
+    <button class="active-dot" onclick="goSlide('exercises',0)">1</button>
+    <button onclick="goSlide('exercises',1)">2</button>
+    <button onclick="goSlide('exercises',2)">3</button>
+    <button onclick="goSlide('exercises',3)">4</button>
+    <button class="arrow-btn" onclick="nextSlide('exercises')">▶</button>
+  </div>
+
+  <!-- Ex 1: Fill in blanks - Irregular -->
+  <div class="slide active" data-group="exercises">
+    <h2>Ejercicio 1: <span class="hl">Irregular Verbs</span> — Fill in the blanks</h2>
+    <p class="subtitle">Click each blank to reveal. Try first!</p>
+    <div class="card sun-accent" id="ex1">
+      <div style="font-size:1.02rem;line-height:2.1;">
+        <p>1. Yo no <span class="blank" data-answer="puedo" onclick="reveal(this)">___</span> dormir. (poder)</p>
+        <p>2. ¿Tú <span class="blank" data-answer="quieres" onclick="reveal(this)">___</span> ir al cine? (querer)</p>
+        <p>3. Ella <span class="blank" data-answer="prefiere" onclick="reveal(this)">___</span> el café con leche. (preferir)</p>
+        <p>4. Nosotros <span class="blank" data-answer="tenemos" onclick="reveal(this)">___</span> que estudiar. (tener)</p>
+        <p>5. Yo <span class="blank" data-answer="hago" onclick="reveal(this)">___</span> la tarea por la noche. (hacer)</p>
+        <p>6. ¿Vosotros <span class="blank" data-answer="venís" onclick="reveal(this)">___</span> a la fiesta? (venir)</p>
+        <p>7. Mis padres <span class="blank" data-answer="duermen" onclick="reveal(this)">___</span> ocho horas. (dormir)</p>
+        <p>8. Yo <span class="blank" data-answer="salgo" onclick="reveal(this)">___</span> de casa a las 8. (salir)</p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex1')">Show All Answers</button>
+    </div>
+  </div>
+
+  <!-- Ex 2: Fill in blanks - Reflexive -->
+  <div class="slide" data-group="exercises">
+    <h2>Ejercicio 2: <span class="hl">Reflexive Verbs</span> — Fill in the blanks</h2>
+    <div class="card blue-accent" id="ex2">
+      <div style="font-size:1.02rem;line-height:2.1;">
+        <p>1. Yo <span class="blank" data-answer="me levanto" onclick="reveal(this)">___</span> a las 7:00. (levantarse)</p>
+        <p>2. Tú <span class="blank" data-answer="te duchas" onclick="reveal(this)">___</span> por la mañana. (ducharse)</p>
+        <p>3. Mi hermana <span class="blank" data-answer="se viste" onclick="reveal(this)">___</span> rápido. (vestirse, e→i)</p>
+        <p>4. Nosotros <span class="blank" data-answer="nos acostamos" onclick="reveal(this)">___</span> a las 11. (acostarse, o→ue)</p>
+        <p>5. ¿A qué hora <span class="blank" data-answer="se despiertan" onclick="reveal(this)">___</span> tus padres? (despertarse)</p>
+        <p>6. Yo <span class="blank" data-answer="me divierto" onclick="reveal(this)">___</span> los fines de semana. (divertirse)</p>
+        <p>7. Él nunca <span class="blank" data-answer="se maquilla" onclick="reveal(this)">___</span>. (maquillarse)</p>
+        <p>8. Vosotros <span class="blank" data-answer="os dormís" onclick="reveal(this)">___</span> en clase. (dormirse)</p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex2')">Show All Answers</button>
+    </div>
+  </div>
+
+  <!-- Ex 3: Correct the Error -->
+  <div class="slide" data-group="exercises">
+    <h2>Ejercicio 3: <span class="hl">¡Encuentra el error!</span> — Spot the mistake</h2>
+    <p class="subtitle">Each sentence has ONE error. Can you find it?</p>
+    <div class="card terra-accent" id="ex3">
+      <div style="font-size:1.02rem;line-height:2.3;">
+        <p>1. "Yo <strong>sabo</strong> hablar español." → Correct: <span class="blank" data-answer="Yo sé hablar español." onclick="reveal(this)">___</span></p>
+        <p>2. "Nosotros <strong>podemos</strong> no ir al cine." → Correct: <span class="blank" data-answer="Nosotros no podemos ir al cine." onclick="reveal(this)">___</span></p>
+        <p>3. "Ella <strong>se levanta</strong> y <strong>se ducha</strong>se." → Correct: <span class="blank" data-answer="Ella se levanta y se ducha." onclick="reveal(this)">___</span></p>
+        <p>4. "Yo <strong>me despierto</strong> a las siete y <strong>me</strong> desayuno." → Correct: <span class="blank" data-answer="...y desayuno. (desayunar is NOT reflexive)" onclick="reveal(this)">___</span></p>
+        <p>5. "Tú <strong>te vistes</strong> muy rápido." → Correct: <span class="blank" data-answer="Tú te vistes → te vistes is actually correct! (Trick question)" onclick="reveal(this)">___</span></p>
+        <p>6. "Los niños <strong>dormimos</strong> mucho." → Correct: <span class="blank" data-answer="Los niños duermen mucho." onclick="reveal(this)">___</span></p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex3')">Show All Answers</button>
+    </div>
+  </div>
+
+  <!-- Ex 4: Build a Sentence -->
+  <div class="slide" data-group="exercises">
+    <h2>Ejercicio 4: <span class="hl">Build a Sentence</span> — Reorder the words</h2>
+    <p class="subtitle">Put the words in the correct order. Say the sentence out loud!</p>
+    <div class="card green-accent" id="ex4">
+      <div style="font-size:1.02rem;line-height:2.3;">
+        <p>1. <span style="color:var(--ink-muted);">las / levanto / me / a / yo / siete</span><br>→ <span class="blank" data-answer="Yo me levanto a las siete." onclick="reveal(this)">___</span></p>
+        <p>2. <span style="color:var(--ink-muted);">ducha / se / la / por / ella / mañana</span><br>→ <span class="blank" data-answer="Ella se ducha por la mañana." onclick="reveal(this)">___</span></p>
+        <p>3. <span style="color:var(--ink-muted);">nosotros / acostarnos / tarde / a veces / preferimos</span><br>→ <span class="blank" data-answer="Nosotros a veces preferimos acostarnos tarde." onclick="reveal(this)">___</span></p>
+        <p>4. <span style="color:var(--ink-muted);">no / porque / sale / que / tiene / trabajar / ella</span><br>→ <span class="blank" data-answer="Ella no sale porque tiene que trabajar." onclick="reveal(this)">___</span></p>
+        <p>5. <span style="color:var(--ink-muted);">temprano / los / dormirse / pueden / no / niños / nunca</span><br>→ <span class="blank" data-answer="Los niños nunca pueden dormirse temprano." onclick="reveal(this)">___</span></p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex4')">Show All Answers</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHALLENGE ===== -->
+<div class="section" id="sec-challenge">
+  <div class="slide-nav" id="nav-challenge">
+    <button class="arrow-btn" onclick="prevSlide('challenge')">◀</button>
+    <button class="active-dot" onclick="goSlide('challenge',0)">1</button>
+    <button onclick="goSlide('challenge',1)">2</button>
+    <button onclick="goSlide('challenge',2)">3</button>
+    <button onclick="goSlide('challenge',3)">4</button>
+    <button class="arrow-btn" onclick="nextSlide('challenge')">▶</button>
+  </div>
+
+  <!-- Challenge 1: Mixed Conjugation Sprint -->
+  <div class="slide active" data-group="challenge">
+    <div class="challenge-header">
+      <h2><span class="hl">Desafío 1:</span> Conjugation Sprint</h2>
+      <span class="challenge-badge">Difícil</span>
+    </div>
+    <p class="subtitle">Conjugate these verbs as fast as you can. Mix of irregular + reflexive!</p>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer7">3:00</div>
+      <button onclick="startTimer('timer7', 180)">▶ Start</button>
+      <button onclick="resetTimer('timer7', 180)">↺ Reset</button>
+      <div class="timer-label">Race!</div>
+    </div>
+
+    <div class="card terra-accent" id="ex5">
+      <div style="font-size:1rem;line-height:2;">
+        <p>1. (yo / vestirse) → <span class="blank" data-answer="me visto" onclick="reveal(this)">___</span></p>
+        <p>2. (ellos / poder) → <span class="blank" data-answer="pueden" onclick="reveal(this)">___</span></p>
+        <p>3. (tú / acostarse) → <span class="blank" data-answer="te acuestas" onclick="reveal(this)">___</span></p>
+        <p>4. (yo / conocer) → <span class="blank" data-answer="conozco" onclick="reveal(this)">___</span></p>
+        <p>5. (nosotros / divertirse) → <span class="blank" data-answer="nos divertimos" onclick="reveal(this)">___</span></p>
+        <p>6. (ella / ir) → <span class="blank" data-answer="va" onclick="reveal(this)">___</span></p>
+        <p>7. (yo / salir) → <span class="blank" data-answer="salgo" onclick="reveal(this)">___</span></p>
+        <p>8. (ellos / dormirse) → <span class="blank" data-answer="se duermen" onclick="reveal(this)">___</span></p>
+        <p>9. (tú / poner) → <span class="blank" data-answer="pones" onclick="reveal(this)">___</span></p>
+        <p>10. (usted / sentirse) → <span class="blank" data-answer="se siente" onclick="reveal(this)">___</span></p>
+        <p>11. (yo / traer) → <span class="blank" data-answer="traigo" onclick="reveal(this)">___</span></p>
+        <p>12. (nosotros / despertarse) → <span class="blank" data-answer="nos despertamos" onclick="reveal(this)">___</span></p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex5')">Show All Answers</button>
+    </div>
+  </div>
+
+  <!-- Challenge 2: Translation -->
+  <div class="slide" data-group="challenge">
+    <div class="challenge-header">
+      <h2><span class="hl">Desafío 2:</span> Translate to Spanish</h2>
+      <span class="challenge-badge">Difícil</span>
+    </div>
+    <p class="subtitle">Translate these full sentences. Think about verb form + reflexive pronouns + time.</p>
+
+    <div class="card purple-accent" id="ex6">
+      <div style="font-size:1.02rem;line-height:2.3;">
+        <p>1. "I wake up at 6:30 and I shower."<br>→ <span class="blank" data-answer="Me despierto a las seis y media y me ducho." onclick="reveal(this)">___</span></p>
+        <p>2. "She can't fall asleep before midnight."<br>→ <span class="blank" data-answer="Ella no puede dormirse antes de las doce / medianoche." onclick="reveal(this)">___</span></p>
+        <p>3. "We always have fun on Saturdays."<br>→ <span class="blank" data-answer="Siempre nos divertimos los sábados." onclick="reveal(this)">___</span></p>
+        <p>4. "Do you know my brother? He goes to the gym every day."<br>→ <span class="blank" data-answer="¿Conoces a mi hermano? Él va al gimnasio todos los días." onclick="reveal(this)">___</span></p>
+        <p>5. "I usually get dressed quickly because I have to leave at 8."<br>→ <span class="blank" data-answer="Normalmente me visto rápido porque tengo que salir a las ocho." onclick="reveal(this)">___</span></p>
+        <p>6. "My parents prefer to go to bed early but they never fall asleep before 11."<br>→ <span class="blank" data-answer="Mis padres prefieren acostarse temprano pero nunca se duermen antes de las once." onclick="reveal(this)">___</span></p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex6')">Show All Answers</button>
+    </div>
+  </div>
+
+  <!-- Challenge 3: Listening Dictation -->
+  <div class="slide" data-group="challenge">
+    <div class="challenge-header">
+      <h2><span class="hl">Desafío 3:</span> Dictation Challenge</h2>
+      <span class="challenge-badge">Listening</span>
+    </div>
+    <p class="subtitle">The teacher will read each sentence aloud. Write what you hear, then check!</p>
+
+    <div class="card orange-accent">
+      <h3>📋 Teacher's script (don't peek, students!)</h3>
+      <div style="font-size:0.95rem;color:var(--ink-muted);margin-bottom:0.5rem;">Click each to reveal after students write.</div>
+    </div>
+
+    <div class="card" id="ex7">
+      <div style="font-size:1.02rem;line-height:2.3;">
+        <p><span class="num-circle">1</span> <span class="blank" data-answer="Yo me despierto a las seis y media todos los días." onclick="reveal(this)" style="min-width:400px;">___</span></p>
+        <p><span class="num-circle">2</span> <span class="blank" data-answer="Mi hermano nunca se ducha por la mañana." onclick="reveal(this)" style="min-width:400px;">___</span></p>
+        <p><span class="num-circle">3</span> <span class="blank" data-answer="¿A qué hora se acuestan tus padres?" onclick="reveal(this)" style="min-width:400px;">___</span></p>
+        <p><span class="num-circle">4</span> <span class="blank" data-answer="Nosotros no podemos dormimos temprano los viernes." onclick="reveal(this)" style="min-width:400px;">___</span></p>
+        <p><span class="num-circle">5</span> <span class="blank" data-answer="Ella se viste rápido, sale de casa y va al trabajo." onclick="reveal(this)" style="min-width:400px;">___</span></p>
+        <p><span class="num-circle">6</span> <span class="blank" data-answer="Yo siempre hago la cena y luego me acuesto a las diez." onclick="reveal(this)" style="min-width:400px;">___</span></p>
+      </div>
+      <button class="reveal-btn" onclick="revealAll('ex7')">Show All Answers</button>
+    </div>
+  </div>
+
+  <!-- Challenge 4: Story Scramble -->
+  <div class="slide" data-group="challenge">
+    <div class="challenge-header">
+      <h2><span class="hl">Desafío 4:</span> Story Builder</h2>
+      <span class="challenge-badge">Creative</span>
+    </div>
+    <p class="subtitle">In groups: build the most creative story using ALL of these elements!</p>
+
+    <div class="grid-2">
+      <div class="card terra-accent">
+        <h3>📦 Required ingredients:</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.5rem 0;">
+          <span class="tag terra">despertarse</span>
+          <span class="tag blue">vestirse</span>
+          <span class="tag green">poder</span>
+          <span class="tag purple">tener que</span>
+          <span class="tag orange">ir</span>
+          <span class="tag sun">acostarse</span>
+          <span class="tag pink">hacer</span>
+          <span class="tag terra">dormirse</span>
+        </div>
+        <div class="divider"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <span class="tag sun">siempre</span>
+          <span class="tag blue">nunca</span>
+          <span class="tag green">a veces</span>
+          <span class="tag purple">a specific time</span>
+          <span class="tag terra">también / tampoco</span>
+        </div>
+      </div>
+      <div class="card sun-accent">
+        <h3>🏆 Scoring</h3>
+        <ul class="clean">
+          <li><strong>+1 point</strong> for each correctly used verb</li>
+          <li><strong>+1 point</strong> for each frequency word</li>
+          <li><strong>+2 points</strong> for a funny or surprising ending</li>
+          <li><strong>+2 points</strong> for using también or tampoco</li>
+          <li><strong>-1 point</strong> for each grammar mistake</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timer-bar">
+      <div class="timer-display" id="timer8">8:00</div>
+      <button onclick="startTimer('timer8', 480)">▶ Start</button>
+      <button onclick="resetTimer('timer8', 480)">↺ Reset</button>
+      <div class="timer-label">Writing + preparation time</div>
+    </div>
+
+    <div class="note">Each group presents their story to the class. The class votes for the best one!</div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Section switching
+  const sections = {};
+  document.querySelectorAll('.section').forEach(s => {
+    sections[s.id.replace('sec-','')] = s;
+  });
+  const tabBtns = document.querySelectorAll('.tab-btn');
+
+  function showSection(id) {
+    Object.values(sections).forEach(s => s.classList.remove('active'));
+    sections[id].classList.add('active');
+    tabBtns.forEach(b => b.classList.remove('active'));
+    tabBtns.forEach(b => { if (b.getAttribute('onclick')?.includes("'" + id + "'")) b.classList.add('active'); });
+    updateCounter();
+    window.scrollTo(0, 0);
+  }
+
+  // Slides
+  const slideIndex = {};
+  document.querySelectorAll('.slide-nav').forEach(nav => {
+    const group = nav.id.replace('nav-','');
+    slideIndex[group] = 0;
+  });
+
+  function getSlides(group) {
+    return document.querySelectorAll(`.slide[data-group="${group}"]`);
+  }
+
+  function goSlide(group, idx) {
+    const slides = getSlides(group);
+    if (idx < 0 || idx >= slides.length) return;
+    slides.forEach(s => s.classList.remove('active'));
+    slides[idx].classList.add('active');
+    slideIndex[group] = idx;
+    updateDots(group);
+    updateCounter();
+  }
+  function nextSlide(group) { goSlide(group, slideIndex[group] + 1); }
+  function prevSlide(group) { goSlide(group, slideIndex[group] - 1); }
+
+  function updateDots(group) {
+    const nav = document.getElementById('nav-' + group);
+    if (!nav) return;
+    const btns = nav.querySelectorAll('button:not(.arrow-btn)');
+    btns.forEach((b, i) => b.classList.toggle('active-dot', i === slideIndex[group]));
+  }
+
+  function updateCounter() {
+    const counter = document.getElementById('slideCounter');
+    const activeId = Object.keys(sections).find(k => sections[k].classList.contains('active'));
+    const group = activeId;
+    if (slideIndex[group] !== undefined) {
+      const total = getSlides(group).length;
+      counter.textContent = `Slide ${slideIndex[group] + 1} / ${total}`;
+    } else {
+      counter.textContent = '';
+    }
+  }
+
+  // Blanks
+  function reveal(el) {
+    el.textContent = el.dataset.answer;
+    el.classList.add('revealed');
+  }
+  function revealAll(id) {
+    document.querySelectorAll(`#${id} .blank`).forEach(b => reveal(b));
+  }
+
+  // Timers
+  const timers = {};
+  function startTimer(id, totalSec) {
+    if (timers[id]) clearInterval(timers[id].interval);
+    let remaining = timers[id]?.remaining ?? totalSec;
+    const el = document.getElementById(id);
+    timers[id] = { remaining, interval: null };
+    timers[id].interval = setInterval(() => {
+      remaining--;
+      timers[id].remaining = remaining;
+      if (remaining <= 0) {
+        clearInterval(timers[id].interval);
+        el.textContent = "0:00";
+        el.style.color = '#DC2626';
+        return;
+      }
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+      el.style.color = remaining <= 10 ? '#DC2626' : '#FFFFFF';
+    }, 1000);
+  }
+  function resetTimer(id, totalSec) {
+    if (timers[id]) clearInterval(timers[id].interval);
+    timers[id] = { remaining: totalSec, interval: null };
+    const el = document.getElementById(id);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    el.style.color = '#FFFFFF';
+  }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    const activeId = Object.keys(sections).find(k => sections[k].classList.contains('active'));
+    if (slideIndex[activeId] !== undefined) {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(activeId); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(activeId); }
+    }
+    const sectionKeys = Object.keys(sections);
+    const num = parseInt(e.key);
+    if (num >= 1 && num <= sectionKeys.length) showSection(sectionKeys[num - 1]);
+  });
+
+  updateCounter();
+</script>
+</body>
+</html>
